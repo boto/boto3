@@ -1,5 +1,0 @@
-{
-  "type": "api-change",
-  "category": "``mwaa-serverless``",
-  "description": "[``botocore``] Add support of Onbehalf of scheduling"
-}
