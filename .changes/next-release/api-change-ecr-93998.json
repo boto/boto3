@@ -1,5 +1,0 @@
-{
-  "type": "api-change",
-  "category": "``ecr``",
-  "description": "[``botocore``] ECR Pull Through Cache Support for ECR Public release"
-}

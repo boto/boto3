@@ -1,5 +1,0 @@
-{
-  "type": "api-change",
-  "category": "``ecr-public``",
-  "description": "[``botocore``] ECR Public now supports premium content."
-}
