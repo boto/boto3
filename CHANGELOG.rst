@@ -2,6 +2,21 @@
 CHANGELOG
 =========
 
+1.44.15
+=======
+
+* api-change:``bedrock-agentcore``: [``botocore``] Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail.
+* api-change:``bedrock-agentcore-control``: [``botocore``] Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail. The CPU configurations for Runtime now have x86
+* api-change:``cloudformation``: [``botocore``] AWS CloudFormation ListHookResults adds a HookCategory filter. MANAGED for results from Hooks managed by AWS, CUSTOM for all other Hooks. ListTypes adds the AWS MANAGED category to list Hooks managed by Amazon (Type HOOK, Visibility PUBLIC).
+* api-change:``connect``: [``botocore``] This is the combined reInvent release for Amazon Connect.
+* api-change:``customer-profiles``: [``botocore``] Amazon Connect Customer Profiles now supports PredictiveIntent, AI-powered model delivering four real-time customer intent Web Session Summary, Price Sensitivity, Upgrade,Upsell Propensity, and Last Search Intent enabling personalized customer interactions.
+* api-change:``ecr``: [``botocore``] ECR Pull Through Cache Support for ECR Public release
+* api-change:``ecr-public``: [``botocore``] ECR Public now supports premium content.
+* api-change:``qconnect``: [``botocore``] Adding support for Context reuse
+* api-change:``quicksight``: [``botocore``] This release adds Kiro identity propagation support for AWS Quick customers using IAM Identity Center
+* api-change:``sagemaker``: [``botocore``] Amazon SageMaker Studio - UI-based, evaluation-driven model optimization platform
+
+
 1.44.14
 =======
 
