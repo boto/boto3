@@ -1,5 +1,0 @@
-{
-  "type": "bugfix",
-  "category": "monitoring",
-  "description": "[``botocore``] Fixes swapped arguments in the debug log message emitted when CSM truncates a value."
-}

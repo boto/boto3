@@ -1,5 +1,0 @@
-{
-  "type": "bugfix",
-  "category": "StreamingBody",
-  "description": "[``botocore``] Use byte counts instead of element counts in ``StreamingBody.readinto`` and ``StreamingChecksumBody.readinto``. Fixes `#3869 <https://github.com/boto/botocore/issues/3869>`__"
-}
