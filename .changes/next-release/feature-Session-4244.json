@@ -1,0 +1,5 @@
+{
+  "category": "Session",
+  "description": "Add support for passing ``client_config`` to ``boto3.Session`` and ``boto3.setup_default_session`` to set a default client config for clients and resources created from the session.",
+  "type": "feature"
+}
