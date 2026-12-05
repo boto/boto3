@@ -18,7 +18,7 @@ from boto3.compat import _warn_deprecated_python
 from boto3.session import Session
 
 __author__ = 'Amazon Web Services'
-__version__ = '1.44.19'
+__version__ = '1.44.18'
 
 
 # The default Boto3 session; autoloaded when needed.
@@ -30,6 +30,10 @@ def setup_default_session(**kwargs):
     Set up a default session, passing through any parameters to the session
     constructor. There is no need to call this unless you wish to pass custom
     parameters, because a default session will be created for you.
+
+    For example, pass ``client_config`` with a
+    :class:`botocore.client.Config` to set a default client config for
+    clients and resources created from the default session.
     """
     global DEFAULT_SESSION
     DEFAULT_SESSION = Session(**kwargs)
