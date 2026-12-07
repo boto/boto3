@@ -1,0 +1,5 @@
+{
+  "type": "bugfix",
+  "category": "HTTP",
+  "description": "[``botocore``] Fixes a regression where truncated non-streaming response bodies were no longer retried."
+}
