@@ -232,6 +232,39 @@ class TestCRTTransferManager:
             ]
         )
 
+    @requires_crt()
+    def test_create_crt_transfer_manager_passes_credentials_wrapper(
+        self,
+        mock_crt_process_lock,
+        mock_crt_client_singleton,
+        mock_serializer_singleton,
+    ):
+        with mock.patch('boto3.crt.CRTTransferManager') as mock_manager:
+            boto3.crt.create_crt_transfer_manager(USW2_S3_CLIENT, None)
+
+        crt_s3_client = boto3.crt.get_crt_s3_client(USW2_S3_CLIENT, None)
+        kwargs = mock_manager.call_args[1]
+        assert kwargs['crt_credentials_wrapper'] is crt_s3_client.cred_provider
+        assert isinstance(
+            kwargs['crt_credentials_wrapper'],
+            s3transfer.crt.BotocoreCRTCredentialsWrapper,
+        )
+
+    @requires_crt()
+    @mock.patch(
+        'boto3.crt._CRT_TRANSFER_MANAGER_ACCEPTS_CREDENTIALS_WRAPPER', False
+    )
+    def test_create_crt_transfer_manager_without_credentials_wrapper_support(
+        self,
+        mock_crt_process_lock,
+        mock_crt_client_singleton,
+        mock_serializer_singleton,
+    ):
+        with mock.patch('boto3.crt.CRTTransferManager') as mock_manager:
+            boto3.crt.create_crt_transfer_manager(USW2_S3_CLIENT, None)
+
+        assert 'crt_credentials_wrapper' not in mock_manager.call_args[1]
+
 
 class TestRequiresCrt:
     def test_bare_requires_crt_fails_immediately(self):
