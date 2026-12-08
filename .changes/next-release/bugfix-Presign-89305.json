@@ -1,5 +1,0 @@
-{
-  "type": "bugfix",
-  "category": "Presign",
-  "description": "[``botocore``] Validate SourceRegion as a region name before generating cross-region presigned URLs for RDS, Neptune, DocDB and EC2"
-}

@@ -2,6 +2,24 @@
 CHANGELOG
 =========
 
+1.44.21
+=======
+
+* api-change:``connect-contact-lens``: [``botocore``] Amazon Connect Contact Lens real-time analysis now returns automated interaction summaries, interaction stage, and DTMF or voice input type for self-service IVR segments.
+* api-change:``endpoint-rules``: [``botocore``] Update endpoint-rules client to latest version
+* api-change:``evs``: [``botocore``] Amazon EVS adds support for the i7ie.metal-24xl EC2 bare metal instance type for self-deployed VMware Cloud Foundation environments. This instance type uses local NVMe instance storage with vSAN, like i7i.metal-24xl.
+* api-change:``invoicing``: [``botocore``] Adds the GetEinvoiceDocument operation, which returns one of your e-invoices as a document in a standard e-invoicing format, and adds the CUSTOM procurement portal option with optional contacts for procurement portal preferences.
+* api-change:``lambda``: [``botocore``] Added ResourceConflictException to the RemovePermission API error list, returned when concurrent policy updates conflict. Added InvalidParameterValueException to the GetAccountSettings API error list, returned when a request is malformed.
+* api-change:``medialive``: [``botocore``] AWS Elemental MediaLive adds motion graphics overlays for Smart crop outputs, letting you render separate HTML graphics on smart-cropped video descriptions.
+* api-change:``resiliencehubv2``: [``botocore``] AWS Resilience Hub adds resilience scores for services, with configurable weights and thresholds, score history, and the score on each service. It also adds the "Failed to complete" test run status and a reasonCode field explaining why a test run did not pass.
+* api-change:``s3tables``: [``botocore``] Adds support for Amazon CloudWatch metrics for S3 Tables replication. PutTableBucketReplication and PutTableReplication now support a metrics configuration for each replication destination, and GetTableBucketReplication and GetTableReplication return it.
+* api-change:``sagemaker``: [``botocore``] Adds HiddenSpaceFeatures to StudioWebPortalSettings, letting administrators hide the remote access, space templates, and share-with-domain options in SageMaker Studio.
+* api-change:``startups``: [``botocore``] Initial release of the AWS Startups service
+* bugfix:Paginator: [``botocore``] Ignore keys in a pagination StartingToken that are not input tokens of the paginator.
+* bugfix:Presign: [``botocore``] Validate SourceRegion as a region name before generating cross-region presigned URLs for RDS, Neptune, DocDB and EC2
+* bugfix:credentials: [``botocore``] Include the web identity token in the credential cache key to prevent collisions across different tokens for the same role.
+
+
 1.44.20
 =======
 

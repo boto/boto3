@@ -1,5 +1,0 @@
-{
-  "type": "bugfix",
-  "category": "Paginator",
-  "description": "[``botocore``] Ignore keys in a pagination StartingToken that are not input tokens of the paginator."
-}
