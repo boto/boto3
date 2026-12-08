@@ -233,6 +233,9 @@ class TestCRTTransferManager:
         )
 
     @requires_crt()
+    @mock.patch(
+        'boto3.crt._CRT_TRANSFER_MANAGER_ACCEPTS_CREDENTIALS_WRAPPER', True
+    )
     def test_create_crt_transfer_manager_passes_credentials_wrapper(
         self,
         mock_crt_process_lock,
