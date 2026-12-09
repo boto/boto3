@@ -2,6 +2,28 @@
 CHANGELOG
 =========
 
+1.44.22
+=======
+
+* api-change:``agent-registry``: [``botocore``] Minor formatting changes, no functional change
+* api-change:``agent-registry-control``: [``botocore``] Minor formatting changes, no functional difference
+* api-change:``cloudformation``: [``botocore``] Adds the PutTypePolicy, GetTypePolicy, and DeleteTypePolicy APIs. An AWS Organizations management account can use them to share a private CloudFormation resource type with accounts and organizational units in its organization.
+* api-change:``connect``: [``botocore``] This release updates the UpdateInstanceAttribute, DescribeInstanceAttribute, and ListInstanceAttributes APIs. You can use them to programmatically enable or disable recording of live screen monitoring sessions on the specified Amazon Connect Customer instance.
+* api-change:``datazone``: [``botocore``] Adds subscribedLocation (account ID and Region) support for identity-based subscriptions. Adds defaultSubscribedLocation to CreateSubscriptionRequest and subscribedLocation to CreateSubscriptionGrant, and returns them in the subscription, subscription request, and subscription grant APIs.
+* api-change:``ec2``: [``botocore``] Adds support for applying your organization path as a stamp on your EC2 images (AMIs) and configuring organization paths as ImageProviders in Allowed AMIs
+* api-change:``eks``: [``botocore``] Adds support for worker node Certificate Authorities (CA) cluster insights.
+* api-change:``elbv2``: [``botocore``] Update documentation for ELB SslPolicies
+* api-change:``elementalinference``: [``botocore``] Adds soccer and ice hockey as supported sports for play-by-play event clipping and fixture search. DeleteFeedPolicy can now return ConflictException.
+* api-change:``healthlake``: [``botocore``] Updates documentation for AWS HealthLake backup and restore operations, adds a length constraint to the ProfileName parameter, and adds warnings to the TransformData documentation
+* api-change:``iotsitewise``: [``botocore``] Adds RedrivePipelineExecution to resume a failed Scenario Discovery pipeline execution by re-running only failed compute nodes, DeletePipelineExecutionArtifacts to delete retained artifacts, and artifact retention configuration on pipelines and executions.
+* api-change:``lambda``: [``botocore``] Adds the CreateLayer, GetLayer, UpdateLayer, and DeleteLayer APIs to manage Lambda layers as resources. You can tag layers and use tags for attribute-based access control (ABAC) on layers and layer versions. ListLayers now supports filtering by layer state.
+* api-change:``mailmanager``: [``botocore``] Amazon SES Mail Manager now supports the Reply rule action. Use it in a rule set to send replies that an AWS Lambda function or an Amazon Bedrock AgentCore Harness generates. GetArchiveMessage now also returns the conversation thread of an archived message.
+* api-change:``mediatailor``: [``botocore``] AWS Elemental MediaTailor - Channel assembly programs can now optionally emit SCTE-35 program start (0x10) and program end (0x11) markers in HLS and DASH output. Set Scte35Markers with ProgramStartEndMarkers on CreateProgram, UpdateProgram, or an AlternateMedia item to turn the markers on.
+* api-change:``security-ir``: [``botocore``] Adds additional response fields to GetFindingMetrics API to support more accurate lifecycle metrics.
+* api-change:``sesv2``: [``botocore``] Amazon SES now supports message threading for conversational email. Use the new MessageThreading option in TrackingOptions of CreateConfigurationSet and UpdateConfigurationSet to add a unique Reply-To address to your emails and route replies to a Mail Manager rule set.
+* bugfix:s3: [``botocore``] Exclude SSE-C headers from SigV2 presigned URL query strings. They are still signed and must be sent as request headers.
+
+
 1.44.21
 =======
 
