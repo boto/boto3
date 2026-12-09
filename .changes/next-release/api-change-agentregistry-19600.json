@@ -1,5 +1,0 @@
-{
-  "type": "api-change",
-  "category": "``agent-registry``",
-  "description": "[``botocore``] Minor formatting changes, no functional change"
-}
