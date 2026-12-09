@@ -1,0 +1,5 @@
+{
+  "type": "bugfix",
+  "category": "s3",
+  "description": "[``botocore``] Exclude SSE-C headers from SigV2 presigned URL query strings. They are still signed and must be sent as request headers."
+}
