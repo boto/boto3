@@ -1,0 +1,5 @@
+{
+  "type": "bugfix",
+  "category": "dynamodb",
+  "description": "Build condition expression attribute name placeholders in linear time."
+}

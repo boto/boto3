@@ -11,6 +11,7 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License.
 import copy
+import time
 
 import pytest
 
@@ -696,6 +697,76 @@ class TestConditionExpressionBuilder(unittest.TestCase):
             {'#n0': 'MyMap', '#n1': 'MyList', '#n2': 'MyElement'},
             {':v0': 'foo'},
         )
+
+    def test_build_attr_multiple_list_indexes(self):
+        a = Attr('a[0][1]')
+        self.assert_condition_expression_build(
+            a.eq('foo'), '#n0[0][1] = :v0', {'#n0': 'a'}, {':v0': 'foo'}
+        )
+
+    def test_build_attr_list_then_map(self):
+        a = Attr('MyList[0].x')
+        self.assert_condition_expression_build(
+            a.eq('foo'),
+            '#n0[0].#n1 = :v0',
+            {'#n0': 'MyList', '#n1': 'x'},
+            {':v0': 'foo'},
+        )
+
+    def test_build_attr_unmatched_closing_bracket(self):
+        a = Attr('a]b')
+        self.assert_condition_expression_build(
+            a.eq('foo'), 'a]#n0 = :v0', {'#n0': 'b'}, {':v0': 'foo'}
+        )
+
+    def test_build_attr_trailing_closing_bracket(self):
+        a = Attr('a.b]')
+        self.assert_condition_expression_build(
+            a.eq('foo'), 'a.b] = :v0', {}, {':v0': 'foo'}
+        )
+
+    def test_build_attr_mixed_unmatched_brackets(self):
+        a = Attr('a]b[c]d')
+        self.assert_condition_expression_build(
+            a.eq('foo'),
+            'a]#n0[c]#n1 = :v0',
+            {'#n0': 'b', '#n1': 'd'},
+            {':v0': 'foo'},
+        )
+
+    def test_build_attr_empty_name(self):
+        a = Attr('')
+        self.assert_condition_expression_build(
+            a.eq('foo'), ' = :v0', {}, {':v0': 'foo'}
+        )
+
+    def test_build_long_name_with_trailing_bracket_is_fast(self):
+        name = 'a' * 3000 + ']'
+        start = time.perf_counter()
+        self.assert_condition_expression_build(
+            Key(name).eq(1),
+            name + ' = :v0',
+            {},
+            {':v0': 1},
+            is_key_condition=True,
+        )
+        assert time.perf_counter() - start < 1.0
+
+    def test_build_many_map_parts_with_trailing_bracket_is_fast(self):
+        name = 'a.' * 3000 + ']'
+        start = time.perf_counter()
+        self.assert_condition_expression_build(
+            Attr(name).eq(1), name + ' = :v0', {}, {':v0': 1}
+        )
+        assert time.perf_counter() - start < 1.0
+
+    def test_build_long_name_is_fast(self):
+        name = 'a' * 3000
+        start = time.perf_counter()
+        self.assert_condition_expression_build(
+            Attr(name).eq(1), '#n0 = :v0', {'#n0': name}, {':v0': 1}
+        )
+        assert time.perf_counter() - start < 1.0
 
     def test_build_double_nested_and_or(self):
         a = Attr('myattr')

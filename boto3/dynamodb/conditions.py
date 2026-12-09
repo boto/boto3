@@ -19,7 +19,23 @@ from boto3.exceptions import (
     DynamoDBOperationNotSupportedError,
 )
 
-ATTR_NAME_REGEX = re.compile(r'[^.\[\]]+(?![^\[]*\])')
+ATTR_NAME_RUN_REGEX = re.compile(r'[^.\[\]]+')
+
+
+def _split_attribute_name(attribute_name):
+    # Return the parts of the name that need placeholders and a format
+    # string with '%s' in their place. In each chunk between '[' separators,
+    # a run of name characters before the chunk's last ']' is a list index
+    # and stays as it is. Every other run gets a placeholder. This is linear
+    # in the length of the name.
+    parts = []
+    placeholder_format = []
+    for chunk in attribute_name.split('['):
+        cut = chunk.rfind(']') + 1
+        keep, rest = chunk[:cut], chunk[cut:]
+        parts.extend(ATTR_NAME_RUN_REGEX.findall(rest))
+        placeholder_format.append(keep + ATTR_NAME_RUN_REGEX.sub('%s', rest))
+    return parts, '['.join(placeholder_format)
 
 
 class ConditionBase:
@@ -422,10 +438,10 @@ class ConditionExpressionBuilder:
     def _build_name_placeholder(self, value, attribute_name_placeholders):
         attribute_name = value.name
         # Figure out which parts of the attribute name that needs replacement.
-        attribute_name_parts = ATTR_NAME_REGEX.findall(attribute_name)
-
         # Add a temporary placeholder for each of these parts.
-        placeholder_format = ATTR_NAME_REGEX.sub('%s', attribute_name)
+        attribute_name_parts, placeholder_format = _split_attribute_name(
+            attribute_name
+        )
         str_format_args = []
         for part in attribute_name_parts:
             name_placeholder = self._get_name_placeholder()
