@@ -30,6 +30,10 @@ def setup_default_session(**kwargs):
     Set up a default session, passing through any parameters to the session
     constructor. There is no need to call this unless you wish to pass custom
     parameters, because a default session will be created for you.
+
+    For example, pass ``client_config`` with a
+    :class:`botocore.client.Config` to set a default client config for
+    clients and resources created from the default session.
     """
     global DEFAULT_SESSION
     DEFAULT_SESSION = Session(**kwargs)
