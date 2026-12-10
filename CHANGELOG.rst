@@ -2,6 +2,29 @@
 CHANGELOG
 =========
 
+1.44.23
+=======
+
+* api-change:``athena``: [``botocore``] Marks the AuthToken fields returned by GetSessionEndpoint and CreatePresignedNotebookUrl as sensitive, so SDKs and the AWS CLI no longer print the session token in logs or default output.
+* api-change:``dsql``: [``botocore``] Adds support for point-in-time recovery (PITR) in Amazon Aurora DSQL. Create a new cluster from an existing or deleted cluster at a chosen point in time within the configured retention window of 1-35 days.
+* api-change:``ec2``: [``botocore``] Adding new reserved volume parameters
+* api-change:``elbv2``: [``botocore``] This release adds support for QUIC connection ID encryption on Network Load Balancer target groups. When you create a QUIC target group, you can have your targets encrypt the server ID in QUIC connection IDs using keys that Elastic Load Balancing manages in AWS Secrets Manager.
+* api-change:``endpoint-rules``: [``botocore``] Update endpoint-rules client to latest version
+* api-change:``endusermessaging``: [``botocore``] AWS End User Messaging now supports agreements. Use ListAgreements and GetAgreement to view terms, and CreateAgreementAcceptance, GetAgreementAcceptance, ListAgreementAcceptances, UpdateAgreementAcceptance, and DeleteAgreementAcceptance to manage your acceptance.
+* api-change:``inspector2``: [``botocore``] Amazon Inspector adds support for AWS Lambda package and code scanning for Node.js 26.x, and code scanning for Node.js 24.x.
+* api-change:``interconnect``: [``botocore``] Adds the StartPartnerAvailabilitySearch, GetPartnerAvailabilitySearch, and ListPartnerAvailabilitySearches APIs, which let you find Last Mile partners that offer connectivity at a given address.
+* api-change:``marketplace-agreement``: [``botocore``] This release adds invoiceDescription and invoiceId to the AWS Marketplace payment request APIs. Variable payment terms now return paymentRequestApprovalStrategies. GetAgreementRequestApprovalPlans returns the policySource of each buyer approval plan, and organization admins can now call it.
+* api-change:``marketplace-discovery``: [``botocore``] GetOffer API now returns seller compliance documents by country, GetOfferTerms API adds payment request approval strategies to variable payment terms, and ListFulfillmentOptions API adds RTB Fabric Module, ECR Public, Data as a Service, and VPC SSE Connect fulfillment options.
+* api-change:``omics``: [``botocore``] Adds the manifestLogStream field to the logLocation returned by GetRun. It names the CloudWatch Logs log stream that holds the run manifest.
+* api-change:``opensearch``: [``botocore``] Adds APIs to create, get, list, and cancel ingestion jobs, and to create, get, list, and delete ingestion streams, for ingesting data from Amazon S3 into Amazon OpenSearch Service.
+* api-change:``pca-connector-ad``: [``botocore``] AWS Private CA Connector for Active Directory now supports FIPS endpoints in the AWS GovCloud (US-East) and AWS GovCloud (US-West) Regions.
+* api-change:``s3vectors``: [``botocore``] Amazon S3 Vectors now supports server access logging, providing you detailed records of the requests made to your vector buckets.
+* api-change:``socialmessaging``: [``botocore``] AWS End User Messaging Social now supports WhatsApp business usernames. Use UpdateWhatsAppUsername, ListWhatsAppUsernameSuggestions, and DeleteWhatsAppUsername to set, suggest, and remove a username. GetLinkedWhatsAppBusinessAccountPhoneNumber now returns the phone number's username.
+* bugfix:SigV4: [``botocore``] Always sign the request payload of unsigned-body operations when sending over a non-TLS (http) connection
+* bugfix:SigV4: [``botocore``] Raise ``UnseekableStreamError`` instead of ``TypeError`` when signing requires hashing an unseekable stream body, and fix CRT signers raising ``TypeError`` for unseekable bodies when the payload is unsigned
+* bugfix:dynamodb: Build condition expression attribute name placeholders in linear time.
+
+
 1.44.22
 =======
 

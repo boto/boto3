@@ -1,5 +1,0 @@
-{
-  "type": "api-change",
-  "category": "``s3vectors``",
-  "description": "[``botocore``] Amazon S3 Vectors now supports server access logging, providing you detailed records of the requests made to your vector buckets."
-}
