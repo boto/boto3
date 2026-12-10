@@ -1,0 +1,5 @@
+{
+  "type": "bugfix",
+  "category": "SigV4",
+  "description": "[``botocore``] Always sign the request payload of unsigned-body operations when sending over a non-TLS (http) connection"
+}

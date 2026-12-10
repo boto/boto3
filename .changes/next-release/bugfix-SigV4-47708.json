@@ -1,0 +1,5 @@
+{
+  "type": "bugfix",
+  "category": "SigV4",
+  "description": "[``botocore``] Raise ``UnseekableStreamError`` instead of ``TypeError`` when signing requires hashing an unseekable stream body, and fix CRT signers raising ``TypeError`` for unseekable bodies when the payload is unsigned"
+}
