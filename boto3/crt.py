@@ -19,6 +19,7 @@ project and is not intended for external consumption. All interfaces
 contained within are subject to abrupt breaking changes.
 """
 
+import inspect
 import logging
 import threading
 
@@ -45,6 +46,13 @@ BOTOCORE_CRT_SERIALIZER = None
 CLIENT_CREATION_LOCK = threading.Lock()
 PROCESS_LOCK_NAME = 'boto3'
 
+
+# Older versions of s3transfer do not support the credentials wrapper
+# needed to handle credential failures in CRT transfers.
+_CRT_TRANSFER_MANAGER_ACCEPTS_CREDENTIALS_WRAPPER = (
+    'crt_credentials_wrapper'
+    in inspect.signature(CRTTransferManager.__init__).parameters
+)
 
 _ALLOWED_CRT_TRANSFER_CONFIG_OPTIONS = {
     'multipart_threshold',
@@ -208,6 +216,10 @@ def create_crt_transfer_manager(client, config):
         if TRANSFER_CONFIG_SUPPORTS_CRT:
             _validate_crt_transfer_config(config)
             crt_transfer_manager_kwargs['config'] = config
+        if _CRT_TRANSFER_MANAGER_ACCEPTS_CREDENTIALS_WRAPPER:
+            crt_transfer_manager_kwargs['crt_credentials_wrapper'] = (
+                crt_s3_client.cred_provider
+            )
         if not TRANSFER_CONFIG_SUPPORTS_CRT and config:
             logger.warning(
                 'Using TransferConfig with CRT client requires '
