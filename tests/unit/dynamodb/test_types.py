@@ -85,6 +85,22 @@ class TestSerializer(unittest.TestCase):
         with pytest.raises(TypeError, match=r'Infinity and NaN not supported'):
             self.serializer.serialize(Decimal('NaN'))
 
+    def test_serialize_negative_infinity_error(self):
+        with pytest.raises(TypeError, match=r'Infinity and NaN not supported'):
+            self.serializer.serialize(Decimal('-Infinity'))
+
+    def test_serialize_negative_NaN_error(self):
+        with pytest.raises(TypeError, match=r'Infinity and NaN not supported'):
+            self.serializer.serialize(Decimal('-NaN'))
+
+    def test_serialize_sNaN_error(self):
+        with pytest.raises(TypeError, match=r'Infinity and NaN not supported'):
+            self.serializer.serialize(Decimal('sNaN'))
+
+    def test_serialize_NaN_digits_error(self):
+        with pytest.raises(TypeError, match=r'Infinity and NaN not supported'):
+            self.serializer.serialize(Decimal('NaN123'))
+
     def test_serialize_string(self):
         assert self.serializer.serialize('foo') == {'S': 'foo'}
 
