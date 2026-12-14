@@ -2,6 +2,36 @@
 CHANGELOG
 =========
 
+1.45.0
+======
+
+* api-change:``ce``: [``botocore``] Adds the SERVICE dimension and product attributes to Cost Category rules, for categorizing costs by service name and by Amazon Bedrock model, provider, inference type, and feature.
+* api-change:``continuum``: [``botocore``] Adds support for Continuum for penetration testing in the Continuum SDK
+* api-change:``deadline``: [``botocore``] Adds support for multi-Region fleets. Service-managed fleets can launch workers in additional AWS Regions when Amazon EC2 capacity is unavailable, queues can store job attachments in those Regions, and usage statistics can be grouped by Region.
+* api-change:``detective``: [``botocore``] Documentation update release for AWS service
+* api-change:``dsql``: [``botocore``] Update the documentation of the point-in-time recover feature.
+* api-change:``eks``: [``botocore``] Adds the PlatformVersionUpdate update type and the PreviousPlatformVersion update parameter to the Amazon EKS ListUpdates and DescribeUpdate APIs.
+* api-change:``inspector-scan``: [``botocore``] Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request.
+* api-change:``ivschat``: [``botocore``] Documentation update release for AWS service
+* api-change:``kinesisanalyticsv2``: [``botocore``] Documentation update release for AWS service
+* api-change:``license-manager``: [``botocore``] Documentation update release for AWS service
+* api-change:``license-manager-linux-subscriptions``: [``botocore``] Documentation update release for AWS service
+* api-change:``network-firewall``: [``botocore``] Adds support for Logical Operators in Container Associations. Customer can now combine conditions with AND, OR and NOT to build more precise filters and rules.
+* api-change:``observabilityadmin``: [``botocore``] Added new TagFieldSpecifications field support in VPCFlowLogParameters for Observability Admin Telemetry Rule for account and organization level
+* api-change:``omics``: [``botocore``] Amazon HealthOmics adds support for task level VPC Configurations
+* api-change:``payment-cryptography``: [``botocore``] Adds new TR-31 key usage 11 to CreateKey and ImportKey, for keys used to derive DK (ZKA) PIN, MAC and data session keys.
+* api-change:``payment-cryptography-data``: [``botocore``] Adds support for DK (ZKA) session key derivation to the GenerateMac, VerifyMac, EncryptData and DecryptData APIs, and DK (ZKA) PAC session key derivation to the TranslatePinData API.
+* api-change:``resiliencehubv2``: [``botocore``] Adding support for custom test templates and on-demand test reports in AWS Resilience Hub.
+* api-change:``route53``: [``botocore``] Add paginator for ListHostedZonesByVPC API
+* api-change:``s3``: [``botocore``] Update the GetPart API reference, that objects in Archive Access tier or Deep Archive Access tier of the Intelligent Tiering storage class specifically are not supported.
+* api-change:``sagemaker``: [``botocore``] Add support for DetailedObservabilityConfig in SageMaker AI Training Jobs to publish detailed GPU (DCGM), host, network, and NCCL OpenTelemetry metrics from training instances to Amazon CloudWatch
+* api-change:``vpc-lattice``: [``botocore``] Amazon VPC Lattice now supports mutable max request duration on VPC Lattice Services
+* bugfix:Retry: [``botocore``] Recalculate the ``ttl`` in the ``amz-sdk-request`` header for each retry, including retries that follow an attempt without a response.
+* enhancement:``crt``: CRT uploads and downloads now pass their credentials provider to s3transfer to support credential error propagation and refresh of rejected credentials.
+* enhancement:``python-dateutil``: [``botocore``] Added support for python-dateutil 3.x and 4.x
+* feature:credentials: [``botocore``] Supported AWS credential providers now continue using cached credentials after refresh failures and retry refresh with backoff. Requests rejected with ``ExpiredToken`` or ``ExpiredTokenException`` now invalidate cached credentials and are retried, with credentials resolved again for each retry attempt. This improves resilience to temporary credential source outages and standardizes credential refresh timing. During an outage, requests may reach the service and return authentication errors instead of failing client-side during credential refresh. See https://docs.aws.amazon.com/sdkref/latest/guide/feature-credential-refresh.html for details and the full list of supported providers.
+
+
 1.44.23
 =======
 
