@@ -1,5 +1,0 @@
-{
-  "type": "enhancement",
-  "category": "``python-dateutil``",
-  "description": "[``botocore``] Added support for python-dateutil 3.x and 4.x"
-}

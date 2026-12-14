@@ -1,5 +1,0 @@
-{
-  "type": "api-change",
-  "category": "``inspector-scan``",
-  "description": "[``botocore``] Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request."
-}

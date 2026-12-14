@@ -1,0 +1,127 @@
+[
+  {
+    "category": "``ce``",
+    "description": "[``botocore``] Adds the SERVICE dimension and product attributes to Cost Category rules, for categorizing costs by service name and by Amazon Bedrock model, provider, inference type, and feature.",
+    "type": "api-change"
+  },
+  {
+    "category": "``continuum``",
+    "description": "[``botocore``] Adds support for Continuum for penetration testing in the Continuum SDK",
+    "type": "api-change"
+  },
+  {
+    "category": "``deadline``",
+    "description": "[``botocore``] Adds support for multi-Region fleets. Service-managed fleets can launch workers in additional AWS Regions when Amazon EC2 capacity is unavailable, queues can store job attachments in those Regions, and usage statistics can be grouped by Region.",
+    "type": "api-change"
+  },
+  {
+    "category": "``detective``",
+    "description": "[``botocore``] Documentation update release for AWS service",
+    "type": "api-change"
+  },
+  {
+    "category": "``dsql``",
+    "description": "[``botocore``] Update the documentation of the point-in-time recover feature.",
+    "type": "api-change"
+  },
+  {
+    "category": "``eks``",
+    "description": "[``botocore``] Adds the PlatformVersionUpdate update type and the PreviousPlatformVersion update parameter to the Amazon EKS ListUpdates and DescribeUpdate APIs.",
+    "type": "api-change"
+  },
+  {
+    "category": "``inspector-scan``",
+    "description": "[``botocore``] Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request.",
+    "type": "api-change"
+  },
+  {
+    "category": "``ivschat``",
+    "description": "[``botocore``] Documentation update release for AWS service",
+    "type": "api-change"
+  },
+  {
+    "category": "``kinesisanalyticsv2``",
+    "description": "[``botocore``] Documentation update release for AWS service",
+    "type": "api-change"
+  },
+  {
+    "category": "``license-manager``",
+    "description": "[``botocore``] Documentation update release for AWS service",
+    "type": "api-change"
+  },
+  {
+    "category": "``license-manager-linux-subscriptions``",
+    "description": "[``botocore``] Documentation update release for AWS service",
+    "type": "api-change"
+  },
+  {
+    "category": "``network-firewall``",
+    "description": "[``botocore``] Adds support for Logical Operators in Container Associations. Customer can now combine conditions with AND, OR and NOT to build more precise filters and rules.",
+    "type": "api-change"
+  },
+  {
+    "category": "``observabilityadmin``",
+    "description": "[``botocore``] Added new TagFieldSpecifications field support in VPCFlowLogParameters for Observability Admin Telemetry Rule for account and organization level",
+    "type": "api-change"
+  },
+  {
+    "category": "``omics``",
+    "description": "[``botocore``] Amazon HealthOmics adds support for task level VPC Configurations",
+    "type": "api-change"
+  },
+  {
+    "category": "``payment-cryptography``",
+    "description": "[``botocore``] Adds new TR-31 key usage 11 to CreateKey and ImportKey, for keys used to derive DK (ZKA) PIN, MAC and data session keys.",
+    "type": "api-change"
+  },
+  {
+    "category": "``payment-cryptography-data``",
+    "description": "[``botocore``] Adds support for DK (ZKA) session key derivation to the GenerateMac, VerifyMac, EncryptData and DecryptData APIs, and DK (ZKA) PAC session key derivation to the TranslatePinData API.",
+    "type": "api-change"
+  },
+  {
+    "category": "``resiliencehubv2``",
+    "description": "[``botocore``] Adding support for custom test templates and on-demand test reports in AWS Resilience Hub.",
+    "type": "api-change"
+  },
+  {
+    "category": "``route53``",
+    "description": "[``botocore``] Add paginator for ListHostedZonesByVPC API",
+    "type": "api-change"
+  },
+  {
+    "category": "``s3``",
+    "description": "[``botocore``] Update the GetPart API reference, that objects in Archive Access tier or Deep Archive Access tier of the Intelligent Tiering storage class specifically are not supported.",
+    "type": "api-change"
+  },
+  {
+    "category": "``sagemaker``",
+    "description": "[``botocore``] Add support for DetailedObservabilityConfig in SageMaker AI Training Jobs to publish detailed GPU (DCGM), host, network, and NCCL OpenTelemetry metrics from training instances to Amazon CloudWatch",
+    "type": "api-change"
+  },
+  {
+    "category": "``vpc-lattice``",
+    "description": "[``botocore``] Amazon VPC Lattice now supports mutable max request duration on VPC Lattice Services",
+    "type": "api-change"
+  },
+  {
+    "category": "Retry",
+    "description": "[``botocore``] Recalculate the ``ttl`` in the ``amz-sdk-request`` header for each retry, including retries that follow an attempt without a response.",
+    "type": "bugfix"
+  },
+  {
+    "category": "``crt``",
+    "description": "CRT uploads and downloads now pass their credentials provider to s3transfer to support credential error propagation and refresh of rejected credentials.",
+    "type": "enhancement"
+  },
+  {
+    "category": "``python-dateutil``",
+    "description": "[``botocore``] Added support for python-dateutil 3.x and 4.x",
+    "type": "enhancement"
+  },
+  {
+    "category": "credentials",
+    "description": "[``botocore``] Supported AWS credential providers now continue using cached credentials after refresh failures and retry refresh with backoff. Requests rejected with ``ExpiredToken`` or ``ExpiredTokenException`` now invalidate cached credentials and are retried, with credentials resolved again for each retry attempt. This improves resilience to temporary credential source outages and standardizes credential refresh timing. During an outage, requests may reach the service and return authentication errors instead of failing client-side during credential refresh. See https://docs.aws.amazon.com/sdkref/latest/guide/feature-credential-refresh.html for details and the full list of supported providers.",
+    "type": "feature"
+  }
+]
