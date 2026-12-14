@@ -1,5 +1,0 @@
-{
-  "type": "enhancement",
-  "category": "``crt``",
-  "description": "CRT uploads and downloads now pass their credentials provider to s3transfer to support credential error propagation and refresh of rejected credentials."
-}
