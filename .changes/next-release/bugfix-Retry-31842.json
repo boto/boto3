@@ -1,0 +1,5 @@
+{
+  "type": "bugfix",
+  "category": "Retry",
+  "description": "[``botocore``] Recalculate the ``ttl`` in the ``amz-sdk-request`` header for each retry, including retries that follow an attempt without a response."
+}
