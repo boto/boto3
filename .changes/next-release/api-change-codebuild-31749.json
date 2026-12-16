@@ -1,5 +1,0 @@
-{
-  "type": "api-change",
-  "category": "``codebuild``",
-  "description": "[``botocore``] Adding Lambda MicroVM as a new compute Option in AWS CodeBuild"
-}
