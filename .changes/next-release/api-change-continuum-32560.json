@@ -1,0 +1,5 @@
+{
+  "type": "api-change",
+  "category": "``continuum``",
+  "description": "[``botocore``] Minor model reformatting, no functional change"
+}
