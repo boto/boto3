@@ -2,6 +2,12 @@
 CHANGELOG
 =========
 
+1.45.5
+======
+
+* bugfix:credentials: [``botocore``] Fix an ``AttributeError``, introduced in 1.45.0, when a successful service response contains a non-structured ``Error`` member.
+
+
 1.45.4
 ======
 
