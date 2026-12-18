@@ -2,6 +2,15 @@
 CHANGELOG
 =========
 
+1.45.4
+======
+
+* api-change:``cloudformation``: [``botocore``] AWS CloudFormation ListStacks now returns AliasName in each StackSummary, so you can identify the alias associated with each stack directly from the list results.
+* api-change:``coda``: [``botocore``] This release removes the optional Message and StatusReason members from AWS IAM CODA delegation operations and responses. It also removes ExpiresAt from capability grant responses. Use the delegation's ExpiresAt instead.
+* api-change:``polly``: [``botocore``] Added support for the new voices - Gergely (hu-HU), Kieran (en-GB), Lubomir (sk-SK), Maitane (eu-ES), Nick (en-GB), Sadie (en-GB), Spencer (en-GB) and Tereixa (gl-ES). They are available as a Generative voices only.
+* api-change:``sagemaker``: [``botocore``] Adds ClusterConfig to ComputeSpec in CreateAIRecommendationJob, so recommendations can be benchmarked on an existing SageMaker HyperPod cluster.
+
+
 1.45.3
 ======
 
