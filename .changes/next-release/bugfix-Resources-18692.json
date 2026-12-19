@@ -1,0 +1,5 @@
+{
+  "type": "bugfix",
+  "category": "Resources",
+  "description": "Return None for missing attributes when a resource load finds no matching data, such as when EC2 DescribeImages returns no images (fixes `#2531 <https://github.com/boto/boto3/issues/2531>`__)."
+}
