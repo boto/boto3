@@ -1,5 +1,0 @@
-{
-  "type": "api-change",
-  "category": "``security-ir``",
-  "description": "[``botocore``] Update public SDK docs to remove internal comments."
-}
