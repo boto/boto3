@@ -563,7 +563,7 @@ class ResourceFactory:
             # instance via ``self``.
             def do_action(self, *args, **kwargs):
                 response = action(self, *args, **kwargs)
-                self.meta.data = response
+                self.meta.data = {} if response is None else response
 
             # Create the docstring for the load/reload methods.
             lazy_docstring = docstring.LoadReloadDocstring(
