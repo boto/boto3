@@ -2,6 +2,22 @@
 CHANGELOG
 =========
 
+1.45.6
+======
+
+* api-change:``connecthealth``: [``botocore``] Amazon Connect Health adds baseSectionsToInclude to CustomTemplate. A custom note template can now keep some or all standard sections of its base template and only give instructions for sections it rewrites or adds.
+* api-change:``continuum``: [``botocore``] Adds optional accessToken to GitHubConfiguration in CreateIntegration for GitHub fine-grained access tokens. Adds optional sourceRepository to GetCodeFinding, ListCodeFindings, GetCodeIssue and ListCodeIssues. Enables tagging for Continuum environments and collectors.
+* api-change:``omics``: [``botocore``] Adds the resourceDigestsUri field to GetRun, a presigned URL to a file that lists the digest of every input of a run started with parametersUri. Adds the parametersUri field to the per-run settings of StartRunBatch, so each run in a batch can read its parameters from a file in Amazon S3.
+* api-change:``route53resolver``: [``botocore``] Documentation updates for Route 53 Resolver on Outposts and DNS Firewall AutoAllowlist.
+* api-change:``securityhub``: [``botocore``] Introducing AWS Security Hub Extended Auto Deployment, which lets you set up an Extended plan partner product and deploy its security capabilities to the accounts in your organization from Security Hub, with deployment status in one place.
+* api-change:``security-ir``: [``botocore``] Update public SDK docs to remove internal comments.
+* api-change:``workspaces``: [``botocore``] Adds SelectedSnapshotTimestamp to RestoreWorkspace and RebuildWorkspaces, so customers can restore or rebuild a WorkSpace from a specific snapshot. DescribeWorkspaceSnapshots now returns when each snapshot expires and how it differs from the current WorkSpace.
+* bugfix:Config: [``botocore``] Accept request_min_compression_size_bytes values from 0 through 10485760, matching the shared AWS SDK configuration range.
+* enhancement:AWSCRT: [``botocore``] Update awscrt version to 0.38.3
+* enhancement:Python: [``botocore``] Declare support for Python 3.15
+* enhancement:Python: Declare support for Python 3.15
+
+
 1.45.5
 ======
 
