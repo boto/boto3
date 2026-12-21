@@ -14,7 +14,7 @@ VERSION_RE = re.compile(r'''__version__ = ['"]([0-9.]+)['"]''')
 
 
 requires = [
-    'botocore>=1.45.5,<1.46.0',
+    'botocore>=1.45.6,<1.46.0',
     'jmespath>=0.7.1,<2.0.0',
     's3transfer>=0.19.0,<0.20.0',
 ]
@@ -51,6 +51,7 @@ setup(
         'Programming Language :: Python :: 3.12',
         'Programming Language :: Python :: 3.13',
         'Programming Language :: Python :: 3.14',
+        'Programming Language :: Python :: 3.15',
         'Programming Language :: Python :: Free Threading :: 2 - Beta',
     ],
     project_urls={
