@@ -518,3 +518,47 @@ class BaseTransformationTest(unittest.TestCase):
         self.assert_batch_write_calls_are([batch, batch, final_batch])
         # the buffer should be empty now
         self.assertEqual(self.batch_writer._items_buffer, [])
+
+    def test_failed_flush_keeps_items_in_buffer(self):
+        # If batch_write_item raises, the items in the failed batch
+        # should stay in the buffer so they can be sent by a later
+        # flush instead of being silently dropped.
+        self.client.batch_write_item.side_effect = [
+            ConnectionError('simulated network failure'),
+            {'UnprocessedItems': {}},
+            {'UnprocessedItems': {}},
+        ]
+        self.batch_writer.put_item(Item={'Hash': 'foo1'})
+        with self.assertRaises(ConnectionError):
+            self.batch_writer.put_item(Item={'Hash': 'foo2'})
+        self.assertEqual(
+            self.batch_writer._items_buffer,
+            [
+                {'PutRequest': {'Item': {'Hash': 'foo1'}}},
+                {'PutRequest': {'Item': {'Hash': 'foo2'}}},
+            ],
+        )
+        # The next put flushes the retained items first, and foo3
+        # is sent when the writer exits.
+        self.batch_writer.put_item(Item={'Hash': 'foo3'})
+        with self.batch_writer:
+            pass
+        first_batch = {
+            'RequestItems': {
+                self.table_name: [
+                    {'PutRequest': {'Item': {'Hash': 'foo1'}}},
+                    {'PutRequest': {'Item': {'Hash': 'foo2'}}},
+                ]
+            }
+        }
+        second_batch = {
+            'RequestItems': {
+                self.table_name: [
+                    {'PutRequest': {'Item': {'Hash': 'foo3'}}},
+                ]
+            }
+        }
+        self.assert_batch_write_calls_are(
+            [first_batch, first_batch, second_batch]
+        )
+        self.assertEqual(self.batch_writer._items_buffer, [])
