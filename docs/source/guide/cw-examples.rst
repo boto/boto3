@@ -8,7 +8,7 @@ Amazon CloudWatch examples
 ##########################
 
 You can use the following examples to access Amazon Cloudwatch (CloudWatch) by using Amazon Boto. For more
-information about CloudWatch, see the `CloudWatch Developer Guide <https://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide>`_.
+information about CloudWatch, see the `CloudWatch Developer Guide <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html>`_.
 
 **Examples**
 
