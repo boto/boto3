@@ -2,6 +2,20 @@
 CHANGELOG
 =========
 
+1.45.7
+======
+
+* api-change:``account``: [``botocore``] This release adds three new API operations (GetMpaConfiguration, PutMpaConfiguration, and DeleteMpaConfiguration) to manage multi-party approval for an AWS Organizations management account. It also makes AccountId optional in the primary email operations when multi-party approval is enabled.
+* api-change:``bedrock-agentcore``: [``botocore``] Deprecates the legacy Amazon Bedrock AgentCore Registry SearchRegistryRecords operation, which reached end of support on 2026-10-30. Use AWS Agent Registry instead.
+* api-change:``bedrock-agentcore-control``: [``botocore``] Deprecates the legacy Amazon Bedrock AgentCore Registry operations for registries and registry records, which reached end of support on 2026-10-30. Use AWS Agent Registry instead.
+* api-change:``connect``: [``botocore``] Amazon Connect Customer now offers 14 public APIs to create, manage, and search analytics dashboards and widgets. You can use these APIs to create dashboards and widgets in bulk, keep their definitions consistent across instances, and manage them in your existing CI-CD workflows.
+* api-change:``dsql``: [``botocore``] Adds support for ephemeral clusters and early-access features in Amazon Aurora DSQL, including creating a cluster on a preview major version. Adds ephemeral, earlyAccess, and versions to CreateCluster requests and to CreateCluster and GetCluster responses.
+* api-change:``ec2``: [``botocore``] Add nlb to IpamPolicyResourceType.
+* api-change:``kms``: [``botocore``] This release adds support for ML-DSA (Module-Lattice-Based Digital Signature Algorithm) data key pairs with the GenerateDataKeyPair and GenerateDataKeyPairWithoutPlaintext APIs in AWS KMS. ML-DSA, as specified in NIST FIPS 204, is a post-quantum digital signature algorithm.
+* api-change:``mpa``: [``botocore``] Multi-party approval now blocks deletion of an approval team while an integrated AWS service still depends on it, and reports which service blocked the request to end customers.
+* enhancement:``Protocol``: [``botocore``] Improved serialization and deserialization performance for the smithy-rpc-v2-cbor protocol.
+
+
 1.45.6
 ======
 
