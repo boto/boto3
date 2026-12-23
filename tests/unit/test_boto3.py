@@ -40,6 +40,13 @@ class TestBoto3(unittest.TestCase):
             aws_access_key_id='key', aws_secret_access_key='secret'
         )
 
+    def test_create_default_session_with_client_config(self):
+        client_config = mock.Mock()
+
+        boto3.setup_default_session(client_config=client_config)
+
+        self.Session.assert_called_with(client_config=client_config)
+
     @mock.patch(
         'boto3.setup_default_session', wraps=boto3.setup_default_session
     )
