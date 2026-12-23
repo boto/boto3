@@ -1,0 +1,5 @@
+{
+  "type": "enhancement",
+  "category": "Config",
+  "description": "[``botocore``] Add ``tcp_keepalive_idle``, ``tcp_keepalive_interval`` and ``tcp_keepalive_count`` config options to configure TCP Keep-Alive probe timing."
+}
