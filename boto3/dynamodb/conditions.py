@@ -428,8 +428,20 @@ class ConditionExpressionBuilder:
             return self._build_name_placeholder(
                 value, attribute_name_placeholders
             )
-        # If it is anything else, we treat it as a value and thus placeholders
-        # are needed for the value.
+        # If it is anything else, we treat it as a value (or grouped sequence
+        # of operands, e.g. IN) and build placeholders for each element.
+        elif has_grouped_values:
+            placeholder_list = [
+                self._build_expression_component(
+                    v,
+                    attribute_name_placeholders,
+                    attribute_value_placeholders,
+                    False,
+                    is_key_condition,
+                )
+                for v in value
+            ]
+            return f"({', '.join(placeholder_list)})"
         else:
             return self._build_value_placeholder(
                 value, attribute_value_placeholders, has_grouped_values
