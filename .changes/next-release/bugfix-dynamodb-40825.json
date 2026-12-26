@@ -1,0 +1,5 @@
+{
+  "type": "bugfix",
+  "category": "dynamodb",
+  "description": "Fix DynamoDB ``BatchWriter`` dropping buffered items when ``batch_write_item`` raises an exception. The items now stay in the buffer so a later flush can still send them (fixes `#4891 <https://github.com/boto/boto3/issues/4891>`__)"
+}
