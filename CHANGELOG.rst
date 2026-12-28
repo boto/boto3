@@ -2,6 +2,21 @@
 CHANGELOG
 =========
 
+1.45.9
+======
+
+* api-change:``agent-registry-control``: [``botocore``] Update API parameter public documentation.
+* api-change:``connect``: [``botocore``] This release makes AfterContactWorkTimeLimit optional and adds AfterContactWorkMode to AfterContactWorkConfig, letting agents enter after contact work always, never, or on demand per channel. Also adds AgentContactHandlingConfig to UpdateContact and DescribeContact .
+* api-change:``endpoint-rules``: [``botocore``] Update endpoint-rules client to latest version
+* api-change:``kiro-admin``: [``botocore``] Initial release of the Kiro Admin API, which lets administrators subscribe users and groups to Kiro subscription tiers, and manage credit pools and credit usage limits for their organization.
+* api-change:``lookoutequipment``: [``botocore``] The Lookout for Equipment client has been removed following the deprecation of the service.
+* api-change:``mediaconvert``: [``botocore``] This release adds final segment fill for HLS, DASH ISO, and CMAF outputs, border width for Dynamic Multiview, Duration and EndTime settings for motion image overlays, and support for the AS-10 MXF profile.
+* api-change:``medialive``: [``botocore``] Adds support for switching set IDs for CMAF ingest Outputs and AC4 Encode.
+* api-change:``proton``: [``botocore``] The Proton client has been removed following the deprecation of the service.
+* api-change:``sagemaker``: [``botocore``] This release adds t3 instance types for SageMaker inference endpoints.
+* api-change:``workspaces``: [``botocore``] This release adds support for IAM roles for WorkSpaces. Use the new ModifyWorkspaceIamProperties API to set the IAM role for a WorkSpace or the default role for a directory, and the new IamProperties member to set a role when you create a WorkSpace.
+
+
 1.45.8
 ======
 
