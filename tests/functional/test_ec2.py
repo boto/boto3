@@ -17,6 +17,40 @@ from botocore.stub import Stubber
 import boto3.session
 
 
+class TestInstanceImage(unittest.TestCase):
+    def test_load_image_missing_from_describe_images(self):
+        session = boto3.session.Session(
+            region_name='us-west-2',
+            aws_access_key_id='access-key',
+            aws_secret_access_key='secret-key',
+        )
+        ec2 = session.resource('ec2')
+        instance = ec2.Instance('i-abc123')
+        image_id = 'ami-abc123'
+        with Stubber(ec2.meta.client) as stubber:
+            stubber.add_response(
+                'describe_instances',
+                {'Reservations': [{'Instances': [{'ImageId': image_id}]}]},
+                {'InstanceIds': ['i-abc123']},
+            )
+            stubber.add_response(
+                'describe_images', {'Images': []}, {'ImageIds': [image_id]}
+            )
+            stubber.add_response(
+                'describe_images',
+                {'Images': [{'ImageId': image_id, 'Name': 'test-image'}]},
+                {'ImageIds': [image_id]},
+            )
+
+            image = instance.image
+            assert image.name is None
+            assert image.meta.data == {}
+            assert image.tags is None
+            image.reload()
+            assert image.name == 'test-image'
+            stubber.assert_no_pending_responses()
+
+
 class TestInstanceDeleteTags(unittest.TestCase):
     def setUp(self):
         self.session = boto3.session.Session(region_name='us-west-2')
