@@ -581,6 +581,15 @@ class TestConditionExpressionBuilder(unittest.TestCase):
             {':v0': 1, ':v1': 2, ':v2': 3},
         )
 
+    def test_build_expression_in_with_attr_and_size(self):
+        a = Attr('status')
+        self.assert_condition_expression_build(
+            a.is_in([Attr('default_status'), 'shipped', Attr('items').size()]),
+            '#n0 IN (#n1, :v0, size(#n2))',
+            {'#n0': 'status', '#n1': 'default_status', '#n2': 'items'},
+            {':v0': 'shipped'},
+        )
+
     def test_build_expression_exists(self):
         a = Attr('myattr')
         self.assert_condition_expression_build(
