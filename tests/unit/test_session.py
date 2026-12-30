@@ -126,6 +126,33 @@ class TestSession(BaseTestCase):
         assert credentials.token == token
         assert credentials.account_id == account_id
 
+    def test_client_config_can_be_set(self):
+        bc_session = self.bc_session_cls.return_value
+        client_config = Config(proxies={'https': 'https://proxy.example.com'})
+
+        Session(client_config=client_config)
+
+        bc_session.set_default_client_config.assert_called_once_with(
+            client_config
+        )
+
+    def test_client_config_not_set_by_default(self):
+        bc_session = self.bc_session_cls.return_value
+
+        Session()
+
+        bc_session.set_default_client_config.assert_not_called()
+
+    def test_client_config_can_be_set_with_botocore_session(self):
+        bc_session = self.bc_session_cls()
+        client_config = Config(region_name='us-west-2')
+
+        Session(botocore_session=bc_session, client_config=client_config)
+
+        bc_session.set_default_client_config.assert_called_once_with(
+            client_config
+        )
+
     def test_profile_can_be_set(self):
         bc_session = self.bc_session_cls.return_value
 

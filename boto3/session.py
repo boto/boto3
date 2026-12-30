@@ -50,6 +50,13 @@ class Session:
                          the default profile is used.
     :type aws_account_id: string
     :param aws_account_id: AWS account ID
+    :type client_config: botocore.client.Config
+    :param client_config: The default client config object to use when
+                          creating clients and resources from this session.
+                          A ``config`` passed to
+                          :py:meth:`Session.client` or
+                          :py:meth:`Session.resource` takes precedence
+                          over this default.
     """
 
     def __init__(
@@ -61,6 +68,7 @@ class Session:
         botocore_session=None,
         profile_name=None,
         aws_account_id=None,
+        client_config=None,
     ):
         if botocore_session is not None:
             self._session = botocore_session
@@ -99,6 +107,9 @@ class Session:
 
         if region_name is not None:
             self._session.set_config_variable('region', region_name)
+
+        if client_config is not None:
+            self._session.set_default_client_config(client_config)
 
         self.resource_factory = ResourceFactory(
             self._session.get_component('event_emitter')
