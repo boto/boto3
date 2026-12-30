@@ -133,6 +133,8 @@ class ResourceCollection:
         client = self._parent.meta.client
         cleaned_params = self._params.copy()
         limit = cleaned_params.pop('limit', None)
+        if limit == 0:
+            return
         page_size = cleaned_params.pop('page_size', None)
         params = create_request_parameters(self._parent, self._model.request)
         merge_dicts(params, cleaned_params, append_lists=True)

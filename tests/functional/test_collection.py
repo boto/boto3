@@ -12,7 +12,7 @@
 # language governing permissions and limitations under the License.
 from boto3.resources.collection import ResourceCollection
 from boto3.session import Session
-from tests import unittest
+from tests import mock, unittest
 
 
 class TestCollection(unittest.TestCase):
@@ -34,3 +34,20 @@ class TestCollection(unittest.TestCase):
         assert isinstance(
             self.ec2_resource.instances.all().page_size(5), ResourceCollection
         )
+
+    def test_zero_limit_without_pagination(self):
+        client = self.ec2_resource.meta.client
+        response = {'KeyPairs': [{'KeyName': 'example'}]}
+        with mock.patch.object(
+            client, 'describe_key_pairs', return_value=response
+        ) as describe:
+            assert list(self.ec2_resource.key_pairs.limit(0)) == []
+            describe.assert_not_called()
+
+    def test_zero_limit_with_pagination(self):
+        client = self.ec2_resource.meta.client
+        with mock.patch.object(
+            client, 'describe_instances', return_value={'Reservations': []}
+        ) as describe:
+            assert list(self.ec2_resource.instances.limit(0).pages()) == []
+            describe.assert_not_called()
