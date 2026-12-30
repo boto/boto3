@@ -2,6 +2,16 @@
 CHANGELOG
 =========
 
+1.45.11
+=======
+
+* api-change:``bedrock-agentcore-control``: [``botocore``] Prompt Caching support for custom evaluators
+* api-change:``connect``: [``botocore``] Amazon Connect now supports agent proficiency levels from 0 to 10. New SearchTaskTemplates API allows for users to search for task templates based on task template name, task template description, field names, and field descriptions. CreateTaskTemplate now supports tag-on-create capabilities.
+* api-change:``emr-containers``: [``botocore``] This feature adds managedLogs and the S3 log encryptionKeyArn to job template monitoring configuration.
+* api-change:``sagemaker``: [``botocore``] Adds the SecurityConfig parameter to CreateHub and DescribeHub to encrypt hub content with a customer managed AWS KMS key. Adds the IncludedData parameter to DescribeHubContent. Set it to MetadataOnly to retrieve metadata without decrypt permission on the key (default AllData returns full content).
+* enhancement:credentials: [``botocore``] IMDS credentials now include the account ID when IMDS returns it. This can change the endpoint host for services that support account ID based endpoints, such as DynamoDB and Kinesis. To opt out, set `account_id_endpoint_mode` to `disabled`.
+
+
 1.45.10
 =======
 
