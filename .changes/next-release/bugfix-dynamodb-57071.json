@@ -1,0 +1,5 @@
+{
+  "type": "bugfix",
+  "category": "dynamodb",
+  "description": "Accept attributes as well as values in the operands of an is_in condition, as for other comparisons."
+}

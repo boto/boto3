@@ -581,6 +581,35 @@ class TestConditionExpressionBuilder(unittest.TestCase):
             {':v0': 1, ':v1': 2, ':v2': 3},
         )
 
+    def test_build_expression_in_with_attribute_operands(self):
+        # like other comparisons, IN compares with attributes as well as values
+        a = Attr('myattr')
+        self.assert_condition_expression_build(
+            a.is_in([Attr('other'), 'foo', Attr('nested.path[0]')]),
+            '#n0 IN (#n1, :v0, #n2.#n3[0])',
+            {'#n0': 'myattr', '#n1': 'other', '#n2': 'nested', '#n3': 'path'},
+            {':v0': 'foo'},
+        )
+
+    def test_build_expression_in_with_size_operand(self):
+        a = Attr('myattr')
+        self.assert_condition_expression_build(
+            a.is_in([Attr('other').size(), 3]),
+            '#n0 IN (size(#n1), :v0)',
+            {'#n0': 'myattr', '#n1': 'other'},
+            {':v0': 3},
+        )
+
+    def test_build_expression_in_with_sequence_values(self):
+        # a list or set among the IN values stays a single value
+        a = Attr('myattr')
+        self.assert_condition_expression_build(
+            a.is_in([[1, 2], {'foo'}]),
+            '#n0 IN (:v0, :v1)',
+            {'#n0': 'myattr'},
+            {':v0': [1, 2], ':v1': {'foo'}},
+        )
+
     def test_build_expression_exists(self):
         a = Attr('myattr')
         self.assert_condition_expression_build(

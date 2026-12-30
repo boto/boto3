@@ -428,11 +428,25 @@ class ConditionExpressionBuilder:
             return self._build_name_placeholder(
                 value, attribute_name_placeholders
             )
+        # IN takes a group of operands. Like the operands of other
+        # comparisons, each one may be an attribute or a value.
+        elif has_grouped_values:
+            operands = [
+                self._build_expression_component(
+                    operand,
+                    attribute_name_placeholders,
+                    attribute_value_placeholders,
+                    False,
+                    is_key_condition,
+                )
+                for operand in value
+            ]
+            return f"({', '.join(operands)})"
         # If it is anything else, we treat it as a value and thus placeholders
         # are needed for the value.
         else:
             return self._build_value_placeholder(
-                value, attribute_value_placeholders, has_grouped_values
+                value, attribute_value_placeholders
             )
 
     def _build_name_placeholder(self, value, attribute_name_placeholders):
@@ -452,26 +466,8 @@ class ConditionExpressionBuilder:
         # Replace the temporary placeholders with the designated placeholders.
         return placeholder_format % tuple(str_format_args)
 
-    def _build_value_placeholder(
-        self, value, attribute_value_placeholders, has_grouped_values=False
-    ):
-        # If the values are grouped, we need to add a placeholder for
-        # each element inside of the actual value.
-        if has_grouped_values:
-            placeholder_list = []
-            for v in value:
-                value_placeholder = self._get_value_placeholder()
-                self._value_count += 1
-                placeholder_list.append(value_placeholder)
-                attribute_value_placeholders[value_placeholder] = v
-            # Assuming the values are grouped by parenthesis.
-            # IN is the currently the only one that uses this so it maybe
-            # needed to be changed in future.
-            return f"({', '.join(placeholder_list)})"
-        # Otherwise, treat the value as a single value that needs only
-        # one placeholder.
-        else:
-            value_placeholder = self._get_value_placeholder()
-            self._value_count += 1
-            attribute_value_placeholders[value_placeholder] = value
-            return value_placeholder
+    def _build_value_placeholder(self, value, attribute_value_placeholders):
+        value_placeholder = self._get_value_placeholder()
+        self._value_count += 1
+        attribute_value_placeholders[value_placeholder] = value
+        return value_placeholder
