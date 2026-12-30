@@ -52,6 +52,42 @@ class BaseTransformationTest(unittest.TestCase):
         }
         self.assert_batch_write_calls_are([expected])
 
+    def test_failed_flush_preserves_pending_requests_in_order(self):
+        self.client.batch_write_item.side_effect = ConnectionError
+        self.batch_writer.put_item(Item={'Hash': 'foo1'})
+        with self.assertRaises(ConnectionError):
+            self.batch_writer.put_item(Item={'Hash': 'foo2'})
+
+        self.assertEqual(
+            self.batch_writer._items_buffer,
+            [
+                {'PutRequest': {'Item': {'Hash': 'foo1'}}},
+                {'PutRequest': {'Item': {'Hash': 'foo2'}}},
+            ],
+        )
+
+    def test_explicit_flush_resends_pending_requests_after_failure(self):
+        self.client.batch_write_item.side_effect = [
+            ConnectionError(),
+            {'UnprocessedItems': {}},
+        ]
+        self.batch_writer.put_item(Item={'Hash': 'foo1'})
+        with self.assertRaises(ConnectionError):
+            self.batch_writer.put_item(Item={'Hash': 'foo2'})
+
+        self.batch_writer._flush()
+
+        expected = {
+            'RequestItems': {
+                self.table_name: [
+                    {'PutRequest': {'Item': {'Hash': 'foo1'}}},
+                    {'PutRequest': {'Item': {'Hash': 'foo2'}}},
+                ]
+            }
+        }
+        self.assert_batch_write_calls_are([expected, expected])
+        self.assertEqual(self.batch_writer._items_buffer, [])
+
     def test_multiple_flushes_reset_items_to_put(self):
         self.batch_writer.put_item(Item={'Hash': 'foo1'})
         self.batch_writer.put_item(Item={'Hash': 'foo2'})
