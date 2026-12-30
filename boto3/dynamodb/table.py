@@ -141,9 +141,15 @@ class BatchWriter:
     def _flush(self):
         items_to_send = self._items_buffer[: self._flush_amount]
         self._items_buffer = self._items_buffer[self._flush_amount :]
-        response = self._client.batch_write_item(
-            RequestItems={self._table_name: items_to_send}
-        )
+        try:
+            response = self._client.batch_write_item(
+                RequestItems={self._table_name: items_to_send}
+            )
+        except Exception:
+            # Put the items back so a later flush can still send
+            # them instead of silently dropping the failed batch.
+            self._items_buffer = items_to_send + self._items_buffer
+            raise
         unprocessed_items = response['UnprocessedItems']
         if not unprocessed_items:
             unprocessed_items = {}
