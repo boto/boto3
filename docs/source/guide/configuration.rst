@@ -93,13 +93,13 @@ Alternatively, you can use the ``HTTP_PROXY`` and ``HTTPS_PROXY`` environment va
    The ``proxies`` option in the ``Config`` object does not apply to requests to the
    Amazon EC2 instance metadata service (IMDS). These requests use only the
    ``HTTP_PROXY``, ``HTTPS_PROXY`` and ``NO_PROXY`` environment variables. If you use a
-   proxy on an EC2 instance with an IAM role, add the IMDS addresses to ``NO_PROXY``:
+   proxy on an EC2 instance with an IAM role, add the IMDS addresses to ``NO_PROXY``
+   in the environment before your application starts. If ``NO_PROXY`` is already set,
+   append the addresses to its current value:
 
-   .. code-block:: python
+   .. code-block:: sh
 
-       import os
-
-       os.environ['NO_PROXY'] = '169.254.169.254,[fd00:ec2::254]'
+       export NO_PROXY="169.254.169.254,[fd00:ec2::254]"
 
 .. _configure_proxies:
 
