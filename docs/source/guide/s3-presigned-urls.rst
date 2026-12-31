@@ -93,6 +93,50 @@ The parameters to pass to the method are specified in the
 etc.) can be specified, but the AWS SDK for Python will automatically select 
 the appropriate method so this argument is not normally required.
 
+These arguments map directly to the ``generate_presigned_url`` parameters:
+
+* ``ClientMethod`` (string) -- The name of the S3 client method to presign
+  for, for example ``'get_object'``, ``'put_object'``, ``'list_buckets'``
+  or ``'get_bucket_location'``. Any S3 client method that can be expressed
+  as a single HTTP request can be presigned; methods that require multiple
+  requests or a request body that cannot be signed in the URL are not
+  supported.
+* ``Params`` (dict) -- The parameters normally passed to the method named
+  by ``ClientMethod``, using exactly the same names and types as that
+  method accepts. For example, ``get_object`` and ``put_object`` accept
+  ``Bucket`` and ``Key``, and ``put_object`` also accepts options such as
+  ``ContentType`` and ``Metadata``. Refer to the documentation of the
+  individual S3 client method for the full list of parameters it accepts.
+  Parameters that are not part of the signed request, such as the ``Body``
+  of a ``put_object`` call, should not be included; the caller of the
+  presigned URL supplies that content when making the HTTP request.
+* ``ExpiresIn`` (int) -- The number of seconds for which the presigned URL
+  remains valid. It defaults to 3600 seconds (one hour).
+* ``HttpMethod`` (string) -- The HTTP method the caller will use, such as
+  ``'GET'`` or ``'PUT'``. When it is not specified, Boto3 selects the
+  method appropriate for ``ClientMethod``.
+
+For example, to generate a presigned URL that lets a user upload an object
+with an HTTP PUT request:
+
+.. code-block:: python
+
+    url = s3_client.generate_presigned_url(
+        ClientMethod='put_object',
+        Params={
+            'Bucket': 'my-bucket',
+            'Key': 'my-object.txt',
+            'ContentType': 'text/plain',
+        },
+        ExpiresIn=3600,
+        HttpMethod='PUT',
+    )
+
+The caller must send the same ``ContentType`` header that was signed in
+``Params`` when using the URL, otherwise S3 will reject the request with a
+signature mismatch error.
+
+
 .. code-block:: python
 
     import logging
