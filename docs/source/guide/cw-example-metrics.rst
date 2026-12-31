@@ -27,7 +27,7 @@ using these methods of the CloudWatch client class:
 
 * `put_metric_data <https://docs.aws.amazon.com/boto3/latest/reference/services/cloudwatch/client/put_metric_data.html>`_.
 
-For more information about CloudWatch metrics, see `Using Amazon CloudWatch Metrics <http://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/working_with_metrics.html>`_ in the 
+For more information about CloudWatch metrics, see `Using Amazon CloudWatch Metrics <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/working_with_metrics.html>`_ in the 
 *Amazon CloudWatch User Guide*.
 
 All the example code for the Amazon Web Services (AWS) SDK for Python is available `here on GitHub <https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/python/example_code>`_.

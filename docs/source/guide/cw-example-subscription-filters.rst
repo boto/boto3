@@ -29,7 +29,7 @@ CloudWatchLogs client class:
 * `delete_subscription_filter <https://docs.aws.amazon.com/boto3/latest/reference/services/logs/client/delete_subscription_filter.html>`_.
 
 For more information about CloudWatch Logs subscriptions, see 
-Real-time `Processing of Log Data with Subscriptions <http://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html>`_ 
+Real-time `Processing of Log Data with Subscriptions <https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html>`_ 
 in the Amazon CloudWatch Logs User Guide.
 
 All the example code for the Amazon Web Services (AWS) SDK for Python is available `here on GitHub <https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/python/example_code>`_.
@@ -41,13 +41,13 @@ Prerequisite tasks
 
 * Create a Lambda function as the destination for log events. You will need to use the ARN of this 
   function. For more information about setting up a Lambda function, see 
-  `Subscription Filters with AWS Lambda <http://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/SubscriptionFilters.html#LambdaFunctionExample>`_ 
+  `Subscription Filters with AWS Lambda <https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/SubscriptionFilters.html#LambdaFunctionExample>`_ 
   in the *Amazon CloudWatch Logs User Guide*.
 
 * Create an IAM role whose policy grants permission to invoke the Lambda function you created and 
   grants full access to CloudWatch Logs or apply the following policy to the execution role you create 
   for the Lambda function. For more information about creating an IAM role, see 
-  Creating a Role to `Delegate Permissions to an AWS Service <http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html>`_ 
+  Creating a Role to `Delegate Permissions to an AWS Service <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html>`_ 
   in the *IAM User Guide*.
 
   Use the following role policy when creating the IAM role.

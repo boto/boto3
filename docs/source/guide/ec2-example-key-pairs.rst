@@ -31,9 +31,9 @@ operations. The code uses the AWS SDK for Python to manage IAM access keys using
 
 * `delete_key_pair <https://docs.aws.amazon.com/boto3/latest/reference/services/ec2/client/delete_key_pair.html>`_.
 
-For more information about the Amazon EC2 key pairs, see `Amazon EC2 Key Pairs <http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html>`_ 
+For more information about the Amazon EC2 key pairs, see `Amazon EC2 Key Pairs <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html>`_ 
 in the *Amazon EC2 User Guide for Linux Instances* 
-or `Amazon EC2 Key Pairs and Windows Instances <http://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/ec2-key-pairs.html>`_
+or `Amazon EC2 Key Pairs and Windows Instances <https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/ec2-key-pairs.html>`_
 in the *Amazon EC2 User Guide for Windows Instances*.
 
 All the example code for the Amazon Web Services (AWS) SDK for Python is available `here on GitHub <https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/python/example_code>`_.

@@ -24,7 +24,7 @@ SDK for Python to use dead letter queues using this method of the AWS.SQS client
 * `set_queue_attributes <https://docs.aws.amazon.com/boto3/latest/reference/services/sqs/client/set_queue_attributes.html>`_.
 
 For more information about Amazon SQS dead letter queues, see 
-`Using Amazon SQS Dead Letter Queues <http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html>`_ 
+`Using Amazon SQS Dead Letter Queues <https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html>`_ 
 in the *Amazon Simple Queue Service Developer Guide*.
 
 Prerequisite tasks

@@ -32,7 +32,7 @@ AWS SDK for Python to manage instances using these methods of the CloudWatchEven
 * `put_events <https://docs.aws.amazon.com/boto3/latest/reference/services/events/client/put_events.html>`_.
 
 For more information about CloudWatch Events, see 
-`Adding Events with PutEvents <http://docs.aws.amazon.com/AmazonCloudWatch/latest/events/AddEventsPutEvents.html>`_ 
+`Adding Events with PutEvents <https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/AddEventsPutEvents.html>`_ 
 in the *Amazon CloudWatch Events User Guide*.
 
 All the example code for the Amazon Web Services (AWS) SDK for Python is available `here on GitHub <https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/python/example_code>`_.
@@ -43,12 +43,12 @@ Prerequisite tasks
 * Configure your AWS credentials, as described in :doc:`quickstart`.
 
 * Create a Lambda function using the **hello-world** blueprint to serve as the target for events. To 
-  learn how, see `Step 1: Create an AWS Lambda function <http://docs.aws.amazon.com/AmazonCloudWatch/latest/events/LogEC2InstanceState.html>`_ 
+  learn how, see `Step 1: Create an AWS Lambda function <https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/LogEC2InstanceState.html>`_ 
   in the *Amazon CloudWatch Events User Guide*.
 
 * Create an IAM role whose policy grants permission to CloudWatch Events and that includes :code:`events.amazonaws.com` 
   as a trusted entity. For more information about creating an IAM role, see 
-  `Creating a Role to Delegate Permissions to an AWS Service <http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html>`_ 
+  `Creating a Role to Delegate Permissions to an AWS Service <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html>`_ 
   in the *IAM User Guide*.
   
   Use the following role policy when creating the IAM role.

@@ -36,9 +36,9 @@ client class:
 * `delete_security_group <https://docs.aws.amazon.com/boto3/latest/reference/services/ec2/client/delete_security_group.html>`_.
 
 For more information about the Amazon EC2 security groups, see 
-`Amazon EC2 Amazon Security Groups for Linux Instances <http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html>`_ 
+`Amazon EC2 Amazon Security Groups for Linux Instances <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html>`_ 
 in the *Amazon EC2 User Guide for Linux Instances* or 
-`Amazon EC2 Security Groups for Windows Instances <http://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/using-network-security.html>`_ 
+`Amazon EC2 Security Groups for Windows Instances <https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/using-network-security.html>`_ 
 in the *Amazon EC2 User Guide for Windows Instances*.
 
 All the example code for the Amazon Web Services (AWS) SDK for Python is available `here on GitHub <https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/python/example_code>`_.
@@ -53,15 +53,15 @@ Describe security groups
 Describe one or more of your security groups.
 
 A security group is for use with instances either in the EC2-Classic platform or in a specific VPC. 
-For more information, see `Amazon EC2 Security Groups <http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html>`_ 
+For more information, see `Amazon EC2 Security Groups <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html>`_ 
 in the *Amazon Elastic Compute Cloud User Guide* and 
-`Security Groups for Your VPC <http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_SecurityGroups.html>`_ 
+`Security Groups for Your VPC <https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_SecurityGroups.html>`_ 
 in the *Amazon Virtual Private Cloud User Guide*.
 
 .. warning:: 
     We are retiring EC2-Classic on August 15, 2022. We recommend that you
     migrate from EC2-Classic to a VPC. For more information, see *Migrate from
-    EC2-Classic to a VPC* in the `Amazon EC2 User Guide for Linux Instances <http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/vpc-migrate.html>`_ or the `Amazon EC2 User Guide for Windows Users <http://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/vpc-migrate.html>`_. Also see the blog post `EC2-Classic Networking is Retiring – Here's How to Prepare <https://aws.amazon.com/blogs/aws/ec2-classic-is-retiring-heres-how-to-prepare/>`_.
+    EC2-Classic to a VPC* in the `Amazon EC2 User Guide for Linux Instances <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/vpc-migrate.html>`_ or the `Amazon EC2 User Guide for Windows Users <https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/vpc-migrate.html>`_. Also see the blog post `EC2-Classic Networking is Retiring – Here's How to Prepare <https://aws.amazon.com/blogs/aws/ec2-classic-is-retiring-heres-how-to-prepare/>`_.
 
 The example below shows how to:
  
@@ -148,7 +148,7 @@ in EC2-VPC.
 .. warning:: 
     We are retiring EC2-Classic on August 15, 2022. We recommend that you
     migrate from EC2-Classic to a VPC. For more information, see *Migrate from
-    EC2-Classic to a VPC* in the `Amazon EC2 User Guide for Linux Instances <http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/vpc-migrate.html>`_ or the `Amazon EC2 User Guide for Windows Users <http://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/vpc-migrate.html>`_. Also see the blog post `EC2-Classic Networking is Retiring – Here's How to Prepare <https://aws.amazon.com/blogs/aws/ec2-classic-is-retiring-heres-how-to-prepare/>`_.
+    EC2-Classic to a VPC* in the `Amazon EC2 User Guide for Linux Instances <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/vpc-migrate.html>`_ or the `Amazon EC2 User Guide for Windows Users <https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/vpc-migrate.html>`_. Also see the blog post `EC2-Classic Networking is Retiring – Here's How to Prepare <https://aws.amazon.com/blogs/aws/ec2-classic-is-retiring-heres-how-to-prepare/>`_.
 
 The example below shows how to:
  

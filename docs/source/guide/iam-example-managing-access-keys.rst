@@ -31,7 +31,7 @@ to manage IAM access keys using these methods of the IAM client class:
 * `delete_access_key <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/delete_access_key.html>`_.
 
 
-For more information about IAM access keys, see `Managing Access Keys <http://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html>`_ 
+For more information about IAM access keys, see `Managing Access Keys <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html>`_ 
 in the *IAM User Guide*. 
 
 All the example code for the Amazon Web Services (AWS) SDK for Python is available `here on GitHub <https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/python/example_code>`_.

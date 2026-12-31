@@ -36,7 +36,7 @@ access to the same operation parameters via keyword arguments::
     response = sqs.send_message(QueueUrl='...', MessageBody='...')
 
 As can be seen above, the method arguments map directly to the associated
-`SQS API <http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessage.html>`_.
+`SQS API <https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessage.html>`_.
 
 .. note::
 

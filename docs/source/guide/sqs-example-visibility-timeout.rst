@@ -19,7 +19,7 @@ to manage visibility timeout by using this method of the AWS.SQS client class:
 * `set_queue_attributes <https://docs.aws.amazon.com/boto3/latest/reference/services/sqs/client/set_queue_attributes.html>`_.
 
 For more information about Amazon SQS visibility timeout, see 
-`Visibility Timeout <http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html>`_ 
+`Visibility Timeout <https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html>`_ 
 in the *Amazon Simple Queue Service Developer Guide*.
 
 Prerequisite tasks

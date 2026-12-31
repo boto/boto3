@@ -28,7 +28,7 @@ uses the AWS SDK for Python to create alarms using these methods of the AWS.Clou
 
 * `delete_alarms <https://docs.aws.amazon.com/boto3/latest/reference/services/cloudwatch/client/delete_alarms.html>`_.
 
-For more information about CloudWatch alarms, see `Creating Amazon CloudWatch Alarms <http://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html>`_ 
+For more information about CloudWatch alarms, see `Creating Amazon CloudWatch Alarms <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html>`_ 
 in the *Amazon CloudWatch User Guide*.
 
 All the example code for the Amazon Web Services (AWS) SDK for Python is available `here on GitHub <https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/python/example_code>`_.

@@ -36,8 +36,8 @@ AWS SDK for Python to manage the instances by using these methods of the EC2 cli
 * `reboot_instances <https://docs.aws.amazon.com/boto3/latest/reference/services/ec2/client/reboot_instances.html>`_.
 
 For more information about the lifecycle of Amazon EC2 instances, see 
-`Instance Lifecycle <http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html>`_ 
-in the *Amazon EC2 User Guide for Linux Instances* or `Instance Lifecycle <http://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/ec2-instance-lifecycle.html>`_ 
+`Instance Lifecycle <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html>`_ 
+in the *Amazon EC2 User Guide for Linux Instances* or `Instance Lifecycle <https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/ec2-instance-lifecycle.html>`_ 
 in the *Amazon EC2 User Guide for Windows Instances*.
 
 All the example code for the Amazon Web Services (AWS) SDK for Python is available `here on GitHub <https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/python/example_code>`_.
@@ -77,7 +77,7 @@ Monitor and unmonitor instances
 
 Enable or disable detailed monitoring for a running instance. If detailed monitoring is not enabled, 
 basic monitoring is enabled. For more information, see 
-`Monitoring Your Instances and Volumes <http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html>`_ 
+`Monitoring Your Instances and Volumes <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html>`_ 
 in the *Amazon Elastic Compute Cloud User Guide*.
 
 The example below shows how to:

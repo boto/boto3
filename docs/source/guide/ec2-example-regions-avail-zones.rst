@@ -23,7 +23,7 @@ AWS SDK for Python to get the data by using these methods of the EC2 client clas
 * `describe_availability_zones <https://docs.aws.amazon.com/boto3/latest/reference/services/ec2/client/describe_availability_zones.html>`_. 
  
 For more information about regions and Availability Zones, see 
-`Regions and Availability Zones <http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html>`_ 
+`Regions and Availability Zones <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html>`_ 
 in the *Amazon EC2 User Guide for Linux Instances* or 
 `Regions and Availability Zones <https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/concepts.html>`_ 
 in the *Amazon EC2 User Guide for Windows Instances*.
