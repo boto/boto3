@@ -110,6 +110,13 @@ to the table using :py:meth:`DynamoDB.Table.put_item`::
         }
     )
 
+For fractional numbers, use ``from decimal import Decimal`` and include
+a value such as ``'price': Decimal('30.40')`` in ``Item``. Constructing
+the ``Decimal`` from a string preserves the exact decimal value. Passing
+a Python ``float`` directly to the table resource raises ``TypeError``.
+When you read the item back, compare the price using
+``item['price'] == Decimal('30.40')``.
+
 For all of the valid types that can be used for an item, refer to
 :ref:`ref_valid_dynamodb_types`.
 
