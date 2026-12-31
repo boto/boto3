@@ -265,3 +265,9 @@ class TestStructBuilder(BaseTestCase):
             {'bar': 123, 'baz': 456},
             {'bar': 789, 'baz': 123},
         ]
+
+    def test_padded_explicit_index(self):
+        params = {}
+        build_param_structure(params, 'foo[00]', 'zero')
+        build_param_structure(params, 'bar[ 0 ]', 'spaced')
+        assert params == {'foo': ['zero'], 'bar': ['spaced']}
