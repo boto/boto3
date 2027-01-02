@@ -25,7 +25,7 @@ AWS SDK for Python to manage IAM access keys using these methods of the IAM clie
 
 * `delete_account_alias <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/delete_account_alias.html>`_.
 
-For more information about IAM account aliases, see `Your AWS Account ID and Its Alias <http://docs.aws.amazon.com/IAM/latest/UserGuide/console_account-alias.html>`_ 
+For more information about IAM account aliases, see `Your AWS Account ID and Its Alias <https://docs.aws.amazon.com/IAM/latest/UserGuide/console_account-alias.html>`_ 
 in the *IAM User Guide*.
 
 All the example code for the Amazon Web Services (AWS) SDK for Python is available `here on GitHub <https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/python/example_code>`_.
@@ -39,7 +39,7 @@ Create an account alias
 =======================
 
 Create an alias for your AWS account. For information about using an AWS account alias, see 
-`Using an Alias for Your AWS Account ID <http://docs.aws.amazon.com/IAM/latest/UserGuide/console_account-alias.html>`_ 
+`Using an Alias for Your AWS Account ID <https://docs.aws.amazon.com/IAM/latest/UserGuide/console_account-alias.html>`_ 
 in the *IAM User Guide*.
 
 The example below shows how to:
@@ -66,7 +66,7 @@ List an account alias
 =====================
 
 List the account alias associated with the AWS account (Note: you can have only one). For information 
-about using an AWS account alias, see `Using an Alias for Your AWS Account ID <http://docs.aws.amazon.com/IAM/latest/UserGuide/console_account-alias.html>`_ 
+about using an AWS account alias, see `Using an Alias for Your AWS Account ID <https://docs.aws.amazon.com/IAM/latest/UserGuide/console_account-alias.html>`_ 
 in the *IAM User Guide*. 
 
 The example below shows how to:
@@ -95,7 +95,7 @@ Delete an account alias
 =========================
 
 Delete the specified AWS account alias. For information about using an AWS account alias, see 
-`Using an Alias for Your AWS Account ID <http://docs.aws.amazon.com/IAM/latest/UserGuide/console_account-alias.html>`_ 
+`Using an Alias for Your AWS Account ID <https://docs.aws.amazon.com/IAM/latest/UserGuide/console_account-alias.html>`_ 
 in the *IAM User Guide*.
 
 The example below shows how to:

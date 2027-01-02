@@ -22,8 +22,8 @@ to send and receive messages by using these methods of the AWS.SQS client class:
 * `delete_message <https://docs.aws.amazon.com/boto3/latest/reference/services/sqs/client/delete_message.html>`_.
 
 For more information about Amazon SQS messages, see 
-`Sending a Message to an Amazon SQS Queue <http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-send-message.html>`_ 
-and `Receiving and Deleting a Message from an Amazon SQS Queue <http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-receive-delete-message.html>`_ 
+`Sending a Message to an Amazon SQS Queue <https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-send-message.html>`_ 
+and `Receiving and Deleting a Message from an Amazon SQS Queue <https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-receive-delete-message.html>`_ 
 in the *Amazon Simple Queue Service Developer Guide*.
 
 Prerequisite tasks

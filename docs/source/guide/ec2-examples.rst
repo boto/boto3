@@ -15,7 +15,7 @@ Amazon Elastic Compute Cloud (Amazon EC2) is a web service that provides resizea
 capacity in servers in Amazon's data centers—that you use to build and host your software systems.
 
 You can use the following examples to access Amazon EC2 using the Amazon Web Services (AWS) SDK for Python.
-For more information about Amazon EC2,  see the `Amazon EC2 Documentation <http://aws.amazon.com/documentation/ec2/>`_.
+For more information about Amazon EC2,  see the `Amazon EC2 Documentation <https://docs.aws.amazon.com/ec2/>`_.
 
 **Examples**
 

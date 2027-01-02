@@ -30,7 +30,7 @@ queues using these methods of the AWS.SQS client class:
 * `delete_queue <https://docs.aws.amazon.com/boto3/latest/reference/services/sqs/client/delete_queue.html>`_.
 
 For more information about Amazon SQS messages, see 
-`How Queues Work <http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-how-it-works.html>`_ 
+`How Queues Work <https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-how-it-works.html>`_ 
 in the *Amazon Simple Queue Service Developer Guide*.
 
 List your queues

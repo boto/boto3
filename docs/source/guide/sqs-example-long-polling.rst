@@ -35,7 +35,7 @@ using the following Amazon SQS methods.
 * `receive_message <https://docs.aws.amazon.com/boto3/latest/reference/services/sqs/client/receive_message.html>`_.
 
 For more information, see 
-`Amazon SQS Long Polling <http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-long-polling.html>`_ 
+`Amazon SQS Long Polling <https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-long-polling.html>`_ 
 in the *Amazon Simple Queue Service Developer Guide*.
 
 Enable long polling when creating a queue

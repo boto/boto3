@@ -26,7 +26,7 @@ IAM client class:
 
 All the example code for the Amazon Web Services (AWS) SDK for Python is available `here on GitHub <https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/python/example_code>`_.
     
-For more information about IAM users, see `IAM Users <http://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html>`_ 
+For more information about IAM users, see `IAM Users <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html>`_ 
 in the *IAM User Guide*.
 
 Prerequisite tasks
@@ -40,7 +40,7 @@ Create a user
 Create a new IAM user for your AWS account.
 
 For information about limitations on the number of IAM users you can create, see 
-`Limitations on IAM Entities <http://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html>`_ 
+`Limitations on IAM Entities <https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html>`_ 
 in the *IAM User Guide*.
 
 The example below shows how to:
@@ -100,7 +100,7 @@ Update the name and/or the path of the specified IAM user.
 To change a user's name or path, you must use the AWS CLI, Tools for Windows PowerShell, or AWS API. 
 There is no option in the console to rename a user. For information about the permissions that you 
 need in order to rename a user, see 
-`Delegating Permissions to Administer IAM Users, Groups, and Credentials <http://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_manage.html#id_users_renaming>`_ 
+`Delegating Permissions to Administer IAM Users, Groups, and Credentials <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_manage.html#id_users_renaming>`_ 
 in the *IAM User Guide*. 
 
 The example below shows how to:

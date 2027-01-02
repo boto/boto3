@@ -37,6 +37,6 @@ Botocore
 ~~~~~~~~
 Boto3 is built atop of a library called
 `Botocore <https://pypi.python.org/pypi/botocore>`_, which is shared by the
-`AWS CLI <http://aws.amazon.com/cli/>`_. Botocore provides the low level
+`AWS CLI <https://aws.amazon.com/cli/>`_. Botocore provides the low level
 clients, session, and credential & configuration data. Boto3 builds on top
 of Botocore by providing its own session, resources and collections.

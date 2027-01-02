@@ -20,7 +20,7 @@ access keys, and permissions that control which AWS resources users can access.
 
 You can use the following examples to access AWS Identity and Access Management (IAM) using the 
 Amazon Web Services (AWS) SDK for Python.
-For more information about IAM,  see the `IAM documentation <http://aws.amazon.com/documentation/iam/>`_.
+For more information about IAM,  see the `IAM documentation <https://docs.aws.amazon.com/iam/>`_.
 
 **Examples**
 

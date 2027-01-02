@@ -31,7 +31,7 @@ detaching role policies using these methods of the IAM client class:
     
 All the example code for the Amazon Web Services (AWS) SDK for Python is available `here on GitHub <https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/python/example_code>`_.
 
-For more information about IAM policies, see `Overview of Access Management: Permissions and Policies <http://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_access-management.html>`_ 
+For more information about IAM policies, see `Overview of Access Management: Permissions and Policies <https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_access-management.html>`_ 
 in the IAM User Guide.
 
 Prerequisite tasks
@@ -46,7 +46,7 @@ Create a new managed policy for your AWS account.
 
 This operation creates a policy version with a version identifier of :code:`v1` and sets :code:`v1` 
 as the policy's default version. For more information about policy versions, see 
-`Versioning for Managed Policies <http://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-versioning.html>`_ 
+`Versioning for Managed Policies <https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-versioning.html>`_ 
 in the *IAM User Guide*.
 
 The example below shows how to:
@@ -173,7 +173,7 @@ Detach the specified managed policy from the specified role.
 
 A role can also have inline policies embedded with it. To delete an inline policy, use the 
 :code:`delete_role_policy` API. For information about policies, see 
-`Managed Policies and Inline Policies <http://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html>`_ 
+`Managed Policies and Inline Policies <https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html>`_ 
 in the *IAM User Guide*.
 
 The example below shows how to:
