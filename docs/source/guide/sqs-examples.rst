@@ -14,7 +14,7 @@ Amazon SQS examples
 The code examples in this section demonstrate using the Amazon Web Services 
 (AWS) SDK for Python to call the Amazon Simple Queue Service (Amazon SQS). 
 For more information about Amazon SQS, see the `Amazon SQS documentation
-<http://aws.amazon.com/documentation/sqs/>`_.
+<https://docs.aws.amazon.com/sqs/>`_.
 
 Each code example requires that your AWS credentials have been configured as 
 described in :ref:`guide_quickstart`. Some examples require additional

@@ -15,7 +15,7 @@ Boto3 credentials can be configured in multiple ways. Regardless of the source o
 Interactive configuration
 -------------------------
 
-If you have the `AWS CLI <http://aws.amazon.com/cli/>`_, then you can use its interactive ``configure`` command to set up your credentials and default region:
+If you have the `AWS CLI <https://aws.amazon.com/cli/>`_, then you can use its interactive ``configure`` command to set up your credentials and default region:
 
 .. code-block:: shell
 

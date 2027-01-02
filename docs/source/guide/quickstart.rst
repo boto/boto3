@@ -122,7 +122,7 @@ Once the user has been created, see `Managing access keys
 <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey>`_
 to learn how to create and retrieve the keys used to authenticate the user.
 
-If you have the `AWS CLI <http://aws.amazon.com/cli/>`_ installed, then you can use the
+If you have the `AWS CLI <https://aws.amazon.com/cli/>`_ installed, then you can use the
 :command:`aws configure` command to configure your credentials file::
 
     aws configure
